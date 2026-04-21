@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer base {
+  :root {
+    --background: 210 50% 6%;
+    --foreground: 195 100% 95%;
+    --card: 210 45% 9%;
+    --card-foreground: 195 100% 95%;
+    --popover: 210 45% 9%;
+    --popover-foreground: 195 100% 95%;
+    --primary: 190 90% 50%;
+    --primary-foreground: 210 50% 6%;
+    --secondary: 210 40% 14%;
+    --secondary-foreground: 195 80% 85%;
+    --muted: 210 35% 12%;
+    --muted-foreground: 200 30% 55%;
+    --accent: 35 100% 55%;
+    --accent-foreground: 210 50% 6%;
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 210 35% 18%;
+    --input: 210 35% 18%;
+    --ring: 190 90% 50%;
+    --chart-1: 190 90% 50%;
+    --chart-2: 35 100% 55%;
+    --chart-3: 0 75% 55%;
+    --chart-4: 150 60% 45%;
+    --chart-5: 210 50% 40%;
+    --radius: 0.75rem;
+    --sidebar-background: 210 45% 9%;
+    --sidebar-foreground: 195 100% 95%;
+    --sidebar-primary: 190 90% 50%;
+    --sidebar-primary-foreground: 210 50% 6%;
+    --sidebar-accent: 210 40% 14%;
+    --sidebar-accent-foreground: 195 80% 85%;
+    --sidebar-border: 210 35% 18%;
+    --sidebar-ring: 190 90% 50%;
+
+    --ocean: 210 50% 6%;
+    --ocean-light: 210 45% 12%;
+    --cyan-glow: 190 90% 50%;
+    --amber-glow: 35 100% 55%;
+    --hit: 0 75% 55%;
+    --miss: 210 30% 30%;
+    --ship: 200 50% 35%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 5px hsl(190 90% 50% / 0.3); }
+  50% { box-shadow: 0 0 20px hsl(190 90% 50% / 0.6); }
+}
+
+@keyframes ripple {
+  0% { transform: scale(0); opacity: 1; }
+  100% { transform: scale(4); opacity: 0; }
+}
+
+@keyframes explosion {
+  0% { transform: scale(0.5); opacity: 1; background: hsl(35 100% 55%); }
+  50% { transform: scale(1.5); background: hsl(0 75% 55%); }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes scan-line {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-ripple {
+  animation: ripple 0.6s ease-out forwards;
+}
+
+.animate-explosion {
+  animation: explosion 0.5s ease-out forwards;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.grid-overlay {
+  background-image:
+    linear-gradient(hsl(190 90% 50% / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(190 90% 50% / 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
